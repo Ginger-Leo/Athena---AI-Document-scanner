@@ -1,0 +1,28 @@
+<% content_for :title, "Athena | Log in" %>
+
+<main class="home-page">
+  <section class="home-hero">
+    <p class="home-hero__eyebrow">Welcome back</p>
+    <h1>Log in</h1>
+    <p class="home-hero__lede">Use your email and password to continue.</p>
+
+    <%= form_with url: session_path do |form| %>
+      <p>
+        <%= form.label :email %><br>
+        <%= form.email_field :email, required: true, autocomplete: "email" %>
+      </p>
+      <p>
+        <%= form.label :password %><br>
+        <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+      </p>
+      <p>
+        <%= form.submit "Log in", class: "home-button home-button--primary" %>
+      </p>
+    <% end %>
+
+    <p>
+      New here?
+      <%= link_to "Create account", new_user_path %>
+    </p>
+  </section>
+</main>

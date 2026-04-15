@@ -1,0 +1,298 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+:root {
+	color-scheme: light;
+	--bg: #f4efe7;
+	--bg-deep: #efe6d8;
+	--surface: rgba(255, 250, 244, 0.88);
+	--surface-strong: #fffaf4;
+	--text: #1f2328;
+	--muted: #5d6370;
+	--accent: #944f2b;
+	--accent-strong: #61321c;
+	--border: rgba(78, 54, 38, 0.14);
+	--shadow: 0 24px 80px rgba(74, 46, 28, 0.14);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	color: var(--text);
+	background:
+		radial-gradient(circle at top left, rgba(201, 148, 87, 0.24), transparent 34%),
+		radial-gradient(circle at bottom right, rgba(96, 123, 155, 0.16), transparent 32%),
+		linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+	font-family: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+main {
+	display: block;
+}
+
+.home-page {
+	position: relative;
+	width: min(1120px, calc(100% - 32px));
+	margin: 0 auto;
+	padding: 56px 0 72px;
+}
+
+.home-page__orb {
+	position: absolute;
+	border-radius: 999px;
+	filter: blur(10px);
+	pointer-events: none;
+}
+
+.home-page__orb--one {
+	top: -20px;
+	right: 10%;
+	width: 160px;
+	height: 160px;
+	background: rgba(148, 79, 43, 0.2);
+}
+
+.home-page__orb--two {
+	left: -32px;
+	top: 280px;
+	width: 220px;
+	height: 220px;
+	background: rgba(72, 108, 143, 0.14);
+}
+
+.home-hero,
+.home-grid,
+.home-workflow {
+	position: relative;
+	z-index: 1;
+}
+
+.home-hero {
+	display: grid;
+	gap: 24px;
+	padding: 32px;
+	border: 1px solid var(--border);
+	border-radius: 32px;
+	background: var(--surface);
+	box-shadow: var(--shadow);
+	backdrop-filter: blur(18px);
+}
+
+.home-hero__eyebrow,
+.home-card__label {
+	margin: 0;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--accent-strong);
+}
+
+.home-hero h1,
+.home-workflow h2,
+.home-card h2 {
+	margin: 0;
+	font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+	line-height: 0.98;
+	letter-spacing: -0.04em;
+}
+
+.home-hero h1 {
+	max-width: 10ch;
+	font-size: clamp(3.4rem, 10vw, 7.5rem);
+}
+
+.home-hero__lede,
+.home-card p,
+.home-steps p {
+	margin: 0;
+	color: var(--muted);
+	line-height: 1.65;
+	font-size: 1.02rem;
+}
+
+.home-hero__lede {
+	max-width: 44rem;
+	font-size: 1.15rem;
+}
+
+.home-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+
+.home-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 0 20px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	font-weight: 700;
+	transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.home-button:hover {
+	transform: translateY(-1px);
+}
+
+.home-button--primary {
+	color: white;
+	background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+	box-shadow: 0 14px 24px rgba(97, 50, 28, 0.22);
+}
+
+.home-button--secondary {
+	border-color: var(--border);
+	background: rgba(255, 255, 255, 0.55);
+}
+
+.home-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 6px 0 0;
+}
+
+.home-stats div {
+	padding: 18px 18px 20px;
+	border-radius: 24px;
+	background: rgba(255, 255, 255, 0.6);
+	border: 1px solid rgba(78, 54, 38, 0.09);
+}
+
+.home-stats dt {
+	margin: 0 0 8px;
+	font-size: 1.4rem;
+	font-weight: 800;
+	color: var(--accent-strong);
+}
+
+.home-stats dd {
+	margin: 0;
+	color: var(--muted);
+	line-height: 1.5;
+}
+
+.home-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	margin-top: 24px;
+}
+
+.home-card,
+.home-workflow {
+	padding: 28px;
+	border-radius: 28px;
+	border: 1px solid var(--border);
+	background: rgba(255, 250, 244, 0.72);
+	box-shadow: 0 18px 40px rgba(70, 48, 30, 0.08);
+}
+
+.home-card h2 {
+	margin-top: 12px;
+	margin-bottom: 12px;
+	font-size: 1.65rem;
+}
+
+.home-workflow {
+	display: grid;
+	gap: 24px;
+	margin-top: 24px;
+}
+
+.home-workflow h2 {
+	margin-top: 10px;
+	font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.home-steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.home-steps li {
+	display: grid;
+	gap: 12px;
+	padding: 20px;
+	border-radius: 22px;
+	background: rgba(255, 255, 255, 0.62);
+	border: 1px solid rgba(78, 54, 38, 0.09);
+}
+
+.home-steps span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 999px;
+	background: rgba(148, 79, 43, 0.12);
+	color: var(--accent-strong);
+	font-size: 0.8rem;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+}
+
+.home-steps h3 {
+	margin: 0 0 8px;
+	font-size: 1.05rem;
+}
+
+@media (max-width: 900px) {
+	.home-grid,
+	.home-stats,
+	.home-steps {
+		grid-template-columns: 1fr;
+	}
+
+	.home-hero {
+		padding: 24px;
+	}
+
+	.home-page {
+		width: min(100% - 20px, 1120px);
+		padding-top: 20px;
+		padding-bottom: 40px;
+	}
+}
+
+@media (max-width: 640px) {
+	.home-hero h1 {
+		max-width: none;
+		font-size: clamp(2.9rem, 15vw, 4.6rem);
+	}
+
+	.home-hero__lede {
+		font-size: 1rem;
+	}
+
+	.home-card,
+	.home-workflow {
+		padding: 22px;
+	}
+}

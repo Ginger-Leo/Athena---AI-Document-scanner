@@ -1,0 +1,32 @@
+<% content_for :title, "Athena | Create account" %>
+
+<main class="home-page">
+  <section class="home-hero">
+    <p class="home-hero__eyebrow">New account</p>
+    <h1>Create your account</h1>
+    <p class="home-hero__lede">Use your email and choose a password to create a new user.</p>
+
+    <%= form_with model: @user, url: users_path do |form| %>
+      <p>
+        <%= form.label :email %><br>
+        <%= form.email_field :email, required: true, autocomplete: "email" %>
+      </p>
+      <p>
+        <%= form.label :password %><br>
+        <%= form.password_field :password, required: true, autocomplete: "new-password" %>
+      </p>
+      <p>
+        <%= form.label :password_confirmation, "Confirm password" %><br>
+        <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
+      </p>
+      <p>
+        <%= form.submit "Create account", class: "home-button home-button--primary" %>
+      </p>
+    <% end %>
+
+    <p>
+      Already have an account?
+      <%= link_to "Log in", new_session_path %>
+    </p>
+  </section>
+</main>
