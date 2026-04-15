@@ -10,4 +10,18 @@ class HomepageTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", text: "Log in"
   end
+
+  test "root shows logout button when logged in" do
+    user = User.create!(
+      email: "mini-task@example.com",
+      password: "password123",
+      password_confirmation: "password123"
+    )
+
+    post session_path, params: { email: user.email, password: "password123" }
+    follow_redirect!
+
+    assert_response :success
+    assert_select "button", text: "Log out"
+  end
 end

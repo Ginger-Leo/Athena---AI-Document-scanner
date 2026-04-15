@@ -1,32 +1,32 @@
 <% content_for :title, "Athena | Create account" %>
 
-<main class="home-page">
-  <section class="home-hero">
-    <p class="home-hero__eyebrow">New account</p>
-    <h1>Create your account</h1>
-    <p class="home-hero__lede">Use your email and choose a password to create a new user.</p>
+<main class="mx-auto w-[min(700px,calc(100%-32px))] px-0 pb-18 pt-14 md:w-[min(700px,calc(100%-20px))] md:pb-10 md:pt-5">
+  <section class="grid gap-6 rounded-[32px] border border-amber-900/15 bg-orange-50/88 p-8 shadow-[0_24px_80px_rgba(74,46,28,0.14)] backdrop-blur-[18px] md:p-6">
+    <p class="m-0 text-xs font-bold uppercase tracking-[0.18em] text-amber-900">New account</p>
+    <h1 class="m-0 font-serif text-[clamp(2.2rem,8vw,4rem)] leading-[0.98] tracking-[-0.04em]">Create your account</h1>
+    <p class="m-0 text-[1.05rem] leading-[1.65] text-slate-600">Use your email and choose a password to create a new user.</p>
 
-    <%= form_with model: @user, url: users_path do |form| %>
-      <p>
-        <%= form.label :email %><br>
-        <%= form.email_field :email, required: true, autocomplete: "email" %>
+    <%= form_with model: @user, url: users_path, class: "grid gap-4" do |form| %>
+      <p class="m-0 grid gap-1.5">
+        <%= form.label :email, class: "text-sm font-semibold text-slate-700" %>
+        <%= form.email_field :email, required: true, autocomplete: "email", class: "h-11 rounded-xl border border-amber-900/15 bg-white/80 px-3 text-slate-800 outline-none ring-0 transition focus:border-amber-700 focus:bg-white" %>
       </p>
-      <p>
-        <%= form.label :password %><br>
-        <%= form.password_field :password, required: true, autocomplete: "new-password" %>
+      <p class="m-0 grid gap-1.5">
+        <%= form.label :password, class: "text-sm font-semibold text-slate-700" %>
+        <%= form.password_field :password, required: true, autocomplete: "new-password", class: "h-11 rounded-xl border border-amber-900/15 bg-white/80 px-3 text-slate-800 outline-none ring-0 transition focus:border-amber-700 focus:bg-white" %>
       </p>
-      <p>
-        <%= form.label :password_confirmation, "Confirm password" %><br>
-        <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
+      <p class="m-0 grid gap-1.5">
+        <%= form.label :password_confirmation, "Confirm password", class: "text-sm font-semibold text-slate-700" %>
+        <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "h-11 rounded-xl border border-amber-900/15 bg-white/80 px-3 text-slate-800 outline-none ring-0 transition focus:border-amber-700 focus:bg-white" %>
       </p>
-      <p>
-        <%= form.submit "Create account", class: "home-button home-button--primary" %>
+      <p class="m-0">
+        <%= form.submit "Create account", class: "inline-flex min-h-11 items-center justify-center rounded-full bg-gradient-to-br from-amber-700 to-amber-900 px-5 text-sm font-bold text-white shadow-[0_14px_24px_rgba(97,50,28,0.22)] transition hover:-translate-y-px" %>
       </p>
     <% end %>
 
-    <p>
+    <p class="m-0 text-[0.98rem] text-slate-600">
       Already have an account?
-      <%= link_to "Log in", new_session_path %>
+      <%= link_to "Log in", new_session_path, class: "font-semibold text-amber-900 hover:underline" %>
     </p>
   </section>
 </main>

@@ -47,6 +47,93 @@ main {
 	display: block;
 }
 
+.app-shell {
+	padding-top: 88px;
+}
+
+.site-footer {
+	border-top: 1px solid var(--border);
+	background: rgba(255, 250, 244, 0.72);
+	backdrop-filter: blur(10px);
+	margin-top: 28px;
+}
+
+.site-footer__inner {
+	width: min(1120px, calc(100% - 32px));
+	margin: 0 auto;
+	padding: 30px 6px 34px;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.site-footer__group {
+	display: grid;
+	align-content: start;
+	gap: 8px;
+}
+
+.site-footer__group h2 {
+	margin: 0;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	font-size: 0.72rem;
+	font-weight: 800;
+	color: var(--accent-strong);
+}
+
+.site-footer__group p,
+.site-footer__group a {
+	margin: 0;
+	line-height: 1.5;
+	font-size: 0.95rem;
+	color: var(--muted);
+}
+
+.site-footer__group a:hover {
+	color: var(--accent-strong);
+}
+
+.site-header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 20;
+	border-bottom: 1px solid var(--border);
+	background: rgba(255, 250, 244, 0.82);
+	backdrop-filter: blur(16px);
+}
+
+.site-header__inner {
+	width: min(1120px, calc(100% - 32px));
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 6px;
+	gap: 12px;
+}
+
+.site-header__brand {
+	margin: 0;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--accent-strong);
+}
+
+.site-header__actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.site-header__logout {
+	margin: 0;
+}
+
 .home-page {
 	position: relative;
 	width: min(1120px, calc(100% - 32px));
@@ -264,6 +351,23 @@ main {
 }
 
 @media (max-width: 900px) {
+	.app-shell {
+		padding-top: 78px;
+	}
+
+	.site-header__inner {
+		width: min(100% - 20px, 1120px);
+		padding-top: 12px;
+		padding-bottom: 12px;
+	}
+
+	.site-footer__inner {
+		width: min(100% - 20px, 1120px);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		padding-top: 24px;
+		padding-bottom: 28px;
+	}
+
 	.home-grid,
 	.home-stats,
 	.home-steps {
@@ -282,6 +386,19 @@ main {
 }
 
 @media (max-width: 640px) {
+	.site-header__actions {
+		gap: 8px;
+	}
+
+	.site-header__actions .home-button {
+		min-height: 42px;
+		padding: 0 14px;
+	}
+
+	.site-footer__inner {
+		grid-template-columns: 1fr;
+	}
+
 	.home-hero h1 {
 		max-width: none;
 		font-size: clamp(2.9rem, 15vw, 4.6rem);

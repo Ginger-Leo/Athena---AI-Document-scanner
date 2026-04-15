@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@layer base {
+	body {
+		background:
+			radial-gradient(circle at top left, rgba(201, 148, 87, 0.24), transparent 34%),
+			radial-gradient(circle at bottom right, rgba(96, 123, 155, 0.16), transparent 32%),
+			linear-gradient(180deg, #f4efe7 0%, #efe6d8 100%);
+		font-family: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
