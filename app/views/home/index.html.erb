@@ -3,91 +3,21 @@
   <meta name="description" content="Athena is a focused homepage for planning, decisions, and steady execution.">
 <% end %>
 
-<main class="relative mx-auto w-[min(1120px,calc(100%-32px))] px-0 pb-18 pt-14 md:w-[min(1120px,calc(100%-20px))] md:pb-10 md:pt-5">
-  <div class="pointer-events-none absolute -top-5 right-[10%] h-40 w-40 rounded-full bg-amber-700/20 blur-[10px]" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -left-8 top-70 h-[220px] w-[220px] rounded-full bg-sky-700/14 blur-[10px]" aria-hidden="true"></div>
+<main class="home-page">
+  <div class="home-orb home-orb--primary" aria-hidden="true"></div>
+  <div class="home-orb home-orb--secondary" aria-hidden="true"></div>
 
-  <section class="relative z-[1] grid gap-6 rounded-[32px] border border-amber-900/15 bg-orange-50/88 p-8 shadow-[0_24px_80px_rgba(74,46,28,0.14)] backdrop-blur-[18px] md:p-6">
-    <h1 class="m-0 max-w-[10ch] font-serif text-[clamp(3.4rem,10vw,7.5rem)] leading-[0.98] tracking-[-0.04em] md:max-w-none md:text-[clamp(2.9rem,15vw,4.6rem)]">Search contracts safely.</h1>
-    <p class="m-0 max-w-[44rem] text-[1.15rem] leading-[1.65] text-slate-600 md:text-base">
+  <section class="home-panel">
+    <h1 class="home-title">Search contracts safely.</h1>
+    <p class="home-lede">
       We'll start by adding one file and searching for a set choice (start date, company name, etc), then iterating up from there (mulitiple files, databases & more complex queries "contracts containing multi-country vendors?")
     </p>
-
-    <div class="flex flex-wrap gap-3.5">
-      <a class="inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-br from-amber-700 to-amber-900 px-5 text-sm font-bold text-white shadow-[0_14px_24px_rgba(97,50,28,0.22)] transition hover:-translate-y-px" href="#capabilities">Explore capabilities</a>
-      <a class="inline-flex min-h-12 items-center justify-center rounded-full border border-amber-900/15 bg-white/55 px-5 text-sm font-bold text-slate-800 transition hover:-translate-y-px" href="#workflow">See the workflow</a>
-    </div>
-
-    <dl class="m-0 mt-1.5 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-3" aria-label="Key benefits">
-      <div class="rounded-3xl border border-amber-900/10 bg-white/60 px-[18px] pb-5 pt-[18px]">
-        <dt class="mb-2 text-[1.4rem] font-extrabold text-amber-900">1 place</dt>
-        <dd class="m-0 leading-6 text-slate-600">for the next decision</dd>
-      </div>
-      <div class="rounded-3xl border border-amber-900/10 bg-white/60 px-[18px] pb-5 pt-[18px]">
-        <dt class="mb-2 text-[1.4rem] font-extrabold text-amber-900">3 views</dt>
-        <dd class="m-0 leading-6 text-slate-600">for focus, plans, and progress</dd>
-      </div>
-      <div class="rounded-3xl border border-amber-900/10 bg-white/60 px-[18px] pb-5 pt-[18px]">
-        <dt class="mb-2 text-[1.4rem] font-extrabold text-amber-900">24/7</dt>
-        <dd class="m-0 leading-6 text-slate-600">clarity on what matters now</dd>
-      </div>
-    </dl>
   </section>
 
-  <section class="relative z-[1] mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3" id="capabilities">
-    <article class="rounded-[28px] border border-amber-900/15 bg-orange-50/72 p-7 shadow-[0_18px_40px_rgba(70,48,30,0.08)] md:p-[22px]">
-      <p class="m-0 text-xs font-bold uppercase tracking-[0.18em] text-amber-900">Focus</p>
-      <h2 class="mb-3 mt-3 font-serif text-[1.65rem] leading-[0.98] tracking-[-0.04em]">Keep the current objective front and center.</h2>
-      <p class="m-0 text-[1.02rem] leading-[1.65] text-slate-600">
-        Surface the work that matters most so the homepage behaves like a control room, not a billboard.
-      </p>
-    </article>
-
-    <article class="rounded-[28px] border border-amber-900/15 bg-orange-50/72 p-7 shadow-[0_18px_40px_rgba(70,48,30,0.08)] md:p-[22px]">
-      <p class="m-0 text-xs font-bold uppercase tracking-[0.18em] text-amber-900">Decisions</p>
-      <h2 class="mb-3 mt-3 font-serif text-[1.65rem] leading-[0.98] tracking-[-0.04em]">Capture context before it disappears.</h2>
-      <p class="m-0 text-[1.02rem] leading-[1.65] text-slate-600">
-        Make it easy to log what changed, what was chosen, and what the next owner needs to know.
-      </p>
-    </article>
-
-    <article class="rounded-[28px] border border-amber-900/15 bg-orange-50/72 p-7 shadow-[0_18px_40px_rgba(70,48,30,0.08)] md:p-[22px]">
-      <p class="m-0 text-xs font-bold uppercase tracking-[0.18em] text-amber-900">Rhythm</p>
-      <h2 class="mb-3 mt-3 font-serif text-[1.65rem] leading-[0.98] tracking-[-0.04em]">Turn plans into a repeatable cadence.</h2>
-      <p class="m-0 text-[1.02rem] leading-[1.65] text-slate-600">
-        Present the weekly shape of the work so the app feels steady even when the inputs are noisy.
-      </p>
-    </article>
-  </section>
-
-  <section class="relative z-[1] mt-6 grid gap-6 rounded-[28px] border border-amber-900/15 bg-orange-50/72 p-7 shadow-[0_18px_40px_rgba(70,48,30,0.08)] md:p-[22px]" id="workflow">
-    <div>
-      <p class="m-0 text-xs font-bold uppercase tracking-[0.18em] text-amber-900">Workflow</p>
-      <h2 class="mt-2.5 font-serif text-[clamp(2rem,5vw,3.2rem)] leading-[0.98] tracking-[-0.04em]">One page, three moves.</h2>
-    </div>
-
-    <ol class="m-0 grid list-none grid-cols-1 gap-4 p-0 lg:grid-cols-3">
-      <li class="grid gap-3 rounded-[22px] border border-amber-900/10 bg-white/62 p-5">
-        <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-amber-700/12 text-[0.8rem] font-extrabold tracking-[0.14em] text-amber-900">01</span>
-        <div>
-          <h3 class="mb-2 text-[1.05rem] font-semibold">Set the goal</h3>
-          <p class="m-0 text-[1.02rem] leading-[1.65] text-slate-600">Anchor the page in a single objective so visitors know what the app is for immediately.</p>
-        </div>
-      </li>
-      <li class="grid gap-3 rounded-[22px] border border-amber-900/10 bg-white/62 p-5">
-        <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-amber-700/12 text-[0.8rem] font-extrabold tracking-[0.14em] text-amber-900">02</span>
-        <div>
-          <h3 class="mb-2 text-[1.05rem] font-semibold">Show the structure</h3>
-          <p class="m-0 text-[1.02rem] leading-[1.65] text-slate-600">Reveal the main sections as cards and supporting stats to make the experience feel designed.</p>
-        </div>
-      </li>
-      <li class="grid gap-3 rounded-[22px] border border-amber-900/10 bg-white/62 p-5">
-        <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-amber-700/12 text-[0.8rem] font-extrabold tracking-[0.14em] text-amber-900">03</span>
-        <div>
-          <h3 class="mb-2 text-[1.05rem] font-semibold">Invite the next action</h3>
-          <p class="m-0 text-[1.02rem] leading-[1.65] text-slate-600">Finish with a clear path deeper into the app so the homepage is useful, not just decorative.</p>
-        </div>
-      </li>
-    </ol>
+  <section class="home-panel">
+  <h2 class="home-sub-title">add file here.</h2>
+    <p class="home-lede">
+     file add button.
+    </p>
   </section>
 </main>

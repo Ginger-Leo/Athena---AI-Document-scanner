@@ -1,16 +1,13 @@
-<% primary_button = "inline-flex min-h-11 items-center justify-center rounded-full bg-gradient-to-br from-amber-700 to-amber-900 px-5 text-sm font-bold text-white shadow-[0_14px_24px_rgba(97,50,28,0.22)] transition hover:-translate-y-px" %>
-<% ghost_button = "inline-flex min-h-11 items-center justify-center rounded-full border border-amber-900/15 bg-white/55 px-5 text-sm font-bold text-slate-800 transition hover:-translate-y-px" %>
+<header class="site-header">
+  <div class="site-header__inner">
+    <%= link_to "Athena", (logged_in? ? root_path : new_session_path), class: "site-header__brand" %>
 
-<header class="fixed inset-x-0 top-0 z-20 border-b border-amber-900/15 bg-orange-50/80 backdrop-blur-md">
-  <div class="mx-auto flex w-[min(1120px,calc(100%-32px))] items-center justify-between gap-3 px-1.5 py-3 md:w-[min(1120px,calc(100%-20px))]">
-    <%= link_to "Athena", (logged_in? ? root_path : new_session_path), class: "m-0 text-xs font-bold uppercase tracking-[0.18em] text-amber-900" %>
-
-    <nav class="flex items-center gap-2" aria-label="Primary">
+    <nav class="site-header__actions" aria-label="Primary">
       <% if logged_in? %>
-        <%= button_to "Log out", session_path, method: :delete, class: ghost_button, form_class: "m-0" %>
+        <%= button_to "Log out", session_path, method: :delete, class: "btn-secondary", form_class: "site-header__form" %>
       <% else %>
-        <%= link_to "Log in", new_session_path, class: ghost_button %>
-        <%= link_to "Create account", new_user_path, class: primary_button %>
+        <%= link_to "Log in", new_session_path, class: "btn-secondary" %>
+        <%= link_to "Create account", new_user_path, class: "btn-primary" %>
       <% end %>
     </nav>
   </div>

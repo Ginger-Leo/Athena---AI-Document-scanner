@@ -1,28 +1,28 @@
 <% content_for :title, "Athena | Log in" %>
 
-<main class="mx-auto w-[min(700px,calc(100%-32px))] px-0 pb-18 pt-14 md:w-[min(700px,calc(100%-20px))] md:pb-10 md:pt-5">
-  <section class="grid gap-6 rounded-[32px] border border-amber-900/15 bg-orange-50/88 p-8 shadow-[0_24px_80px_rgba(74,46,28,0.14)] backdrop-blur-[18px] md:p-6">
-    <p class="m-0 text-xs font-bold uppercase tracking-[0.18em] text-amber-900">Welcome back</p>
-    <h1 class="m-0 font-serif text-[clamp(2.6rem,8vw,4.3rem)] leading-[0.98] tracking-[-0.04em]">Log in</h1>
-    <p class="m-0 text-[1.05rem] leading-[1.65] text-slate-600">Use your email and password to continue.</p>
+<main class="auth-page">
+  <section class="auth-card">
+    <p class="auth-kicker">Welcome back</p>
+    <h1 class="auth-title">Log in</h1>
+    <p class="auth-lede">Use your email and password to continue.</p>
 
-    <%= form_with url: session_path, class: "grid gap-4" do |form| %>
-      <p class="m-0 grid gap-1.5">
-        <%= form.label :email, class: "text-sm font-semibold text-slate-700" %>
-        <%= form.email_field :email, required: true, autocomplete: "email", class: "h-11 rounded-xl border border-amber-900/15 bg-white/80 px-3 text-slate-800 outline-none ring-0 transition focus:border-amber-700 focus:bg-white" %>
+    <%= form_with url: session_path, class: "auth-form" do |form| %>
+      <p class="auth-field">
+        <%= form.label :email, class: "auth-label" %>
+        <%= form.email_field :email, required: true, autocomplete: "email", class: "auth-input" %>
       </p>
-      <p class="m-0 grid gap-1.5">
-        <%= form.label :password, class: "text-sm font-semibold text-slate-700" %>
-        <%= form.password_field :password, required: true, autocomplete: "current-password", class: "h-11 rounded-xl border border-amber-900/15 bg-white/80 px-3 text-slate-800 outline-none ring-0 transition focus:border-amber-700 focus:bg-white" %>
+      <p class="auth-field">
+        <%= form.label :password, class: "auth-label" %>
+        <%= form.password_field :password, required: true, autocomplete: "current-password", class: "auth-input" %>
       </p>
       <p class="m-0">
-        <%= form.submit "Log in", class: "inline-flex min-h-11 items-center justify-center rounded-full bg-gradient-to-br from-amber-700 to-amber-900 px-5 text-sm font-bold text-white shadow-[0_14px_24px_rgba(97,50,28,0.22)] transition hover:-translate-y-px" %>
+        <%= form.submit "Log in", class: "btn-primary" %>
       </p>
     <% end %>
 
-    <p class="m-0 text-[0.98rem] text-slate-600">
+    <p class="auth-meta">
       New here?
-      <%= link_to "Create account", new_user_path, class: "font-semibold text-amber-900 hover:underline" %>
+      <%= link_to "Create account", new_user_path, class: "auth-meta-link" %>
     </p>
   </section>
 </main>
