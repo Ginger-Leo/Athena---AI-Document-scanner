@@ -71,7 +71,7 @@ class ContractStartDateExtractor
       next unless line.match?(START_DATE_HINTS)
 
       # Include adjacent lines because PDFs often split labels and values.
-      context = [lines[index - 1], line, lines[index + 1]].compact.join(" ")
+      context = [ lines[index - 1], line, lines[index + 1] ].compact.join(" ")
       date = parse_first_date(context)
       return [ date, line ] if date
     end
@@ -82,7 +82,7 @@ class ContractStartDateExtractor
 
       # Prefer likely contractual timeline lines over random dates.
       if line.match?(/agreement|contract|term|commence|start|effective|execution|service/i)
-        return [date, line]
+        return [ date, line ]
       end
     end
 
