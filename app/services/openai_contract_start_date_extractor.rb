@@ -51,7 +51,7 @@ class OpenaiContractStartDateExtractor
             content: <<~PROMPT
               You extract one field from contract text.
               Return JSON only with keys:
-              - contract_start_date (YYYY-MM-DD or null)
+              - contract_start_date (DD-MM-YYYY or null)
               - confidence (number between 0 and 1)
               - evidence (short supporting quote)
             PROMPT
