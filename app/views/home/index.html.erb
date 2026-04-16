@@ -16,8 +16,15 @@
 
   <section class="home-panel">
   <h2 class="home-sub-title">add file here.</h2>
-    <p class="home-lede">
-     file add button.
-    </p>
+    <%= form_with url: upload_file_path, method: :post, local: true, html: { multipart: true, class: "home-actions" } do |form| %>
+      <%= form.file_field :file, class: "auth-input", required: true, accept: ".pdf,.txt,.md,.csv,application/pdf,text/plain" %>
+      <%= form.submit "scan file", class: "btn-primary" %>
+    <% end %>
+
+    <% if flash[:notice].present? %>
+      <p class="home-lede"><strong>Scan result:</strong> <%= flash[:notice] %></p>
+    <% elsif flash[:alert].present? %>
+      <p class="home-lede"><strong>Scan result:</strong> <%= flash[:alert] %></p>
+    <% end %>
   </section>
 </main>

@@ -89,7 +89,7 @@
 	}
 
 	.home-sub-title {
-		@apply m-0 font-serif text-[clamp(2.35rem,7vw,4rem)] leading-[1.01] tracking-[-0.035em] text-slate-800;
+		@apply m-0 font-serif text-[clamp(2.1rem,6.3vw,3.5rem)] leading-[1.01] tracking-[-0.035em] text-slate-800;
 	}
 
 	.home-lede {

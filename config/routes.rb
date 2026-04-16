@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   root "home#index"
+  post "upload-file", to: "home#upload", as: :upload_file
 
   resource :session, only: [ :new, :create, :destroy ]
   resources :users, only: [ :new, :create ]
