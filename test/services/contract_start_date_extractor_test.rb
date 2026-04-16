@@ -45,7 +45,7 @@ class ContractStartDateExtractorTest < ActiveSupport::TestCase
   private
 
   def text_upload(text)
-    tempfile = Tempfile.new(["contract", ".txt"])
+    tempfile = Tempfile.new([ "contract", ".txt" ])
     tempfile.write(text)
     tempfile.rewind
 
@@ -65,7 +65,7 @@ class ContractStartDateExtractorTest < ActiveSupport::TestCase
   end
 
   def pdf_upload_with_text(text)
-    tempfile = Tempfile.new(["contract", ".pdf"])
+    tempfile = Tempfile.new([ "contract", ".pdf" ])
     tempfile.binmode
     tempfile.write(build_pdf(text))
     tempfile.rewind
@@ -88,7 +88,7 @@ class ContractStartDateExtractorTest < ActiveSupport::TestCase
     objects << "5 0 obj\n<< /Length #{stream_content.bytesize} >>\nstream\n#{stream_content}endstream\nendobj\n"
 
     pdf = String.new("%PDF-1.4\n", encoding: Encoding::BINARY)
-    offsets = [0]
+    offsets = [ 0 ]
 
     objects.each do |object|
       offsets << pdf.bytesize

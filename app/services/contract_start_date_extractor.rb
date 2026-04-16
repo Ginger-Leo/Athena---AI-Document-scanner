@@ -60,11 +60,11 @@ class ContractStartDateExtractor
       next unless line.match?(/start\s*date|effective\s*date/i)
 
       date = parse_first_date(line)
-      return [date, line.strip] if date
+      return [ date, line.strip ] if date
     end
 
     fallback_date = parse_first_date(text)
-    [fallback_date, fallback_date ? "Matched a date pattern in document text." : nil]
+    [ fallback_date, fallback_date ? "Matched a date pattern in document text." : nil ]
   end
 
   def parse_first_date(value)

@@ -80,6 +80,6 @@ class OpenaiContractStartDateExtractor
     return nil if value.nil?
 
     numeric = value.to_f
-    [[numeric, 0.0].max, 1.0].min
+    [ [ numeric, 0.0 ].max, 1.0 ].min
   end
 end
