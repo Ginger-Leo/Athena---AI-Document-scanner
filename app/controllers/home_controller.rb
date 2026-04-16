@@ -25,6 +25,8 @@ class HomeController < ApplicationController
       flash[:alert] = result[:error] || "Could not find a contract start date in that file."
     end
 
+    flash[:scan_preview] = result[:document_preview] if result[:document_preview].present?
+
     # Ensure the uploaded tempfile is disposed after processing.
     if uploaded_file.respond_to?(:tempfile) && uploaded_file.tempfile.respond_to?(:close!)
       uploaded_file.tempfile.close!

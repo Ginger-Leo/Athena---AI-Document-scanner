@@ -22,6 +22,7 @@ class ContractStartDateExtractorTest < ActiveSupport::TestCase
         assert_equal "2026-04-02", result[:contract_start_date]
         assert_equal 0.94, result[:confidence]
         assert_match "Effective Date", result[:evidence]
+        assert_equal "Effective Date: April 2, 2026", result[:document_preview]
       ensure
         extractor_singleton.alias_method :call, :original_call_for_test
         extractor_singleton.remove_method :original_call_for_test
@@ -38,6 +39,7 @@ class ContractStartDateExtractorTest < ActiveSupport::TestCase
 
     assert_equal "2026-04-01", result[:contract_start_date]
     assert_not_nil result[:evidence]
+    assert_equal "Contract Start Date: 2026-04-01", result[:document_preview]
   ensure
     uploaded_file&.tempfile&.close!
   end

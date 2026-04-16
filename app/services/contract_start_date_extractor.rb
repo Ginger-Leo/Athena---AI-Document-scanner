@@ -17,15 +17,19 @@ class ContractStartDateExtractor
     text = extract_text
     return { contract_start_date: nil, error: "Only plain text and PDF files are supported right now." } if text.blank?
 
+    document_preview = first_non_empty_line(text)
+
     ai_result = OpenaiContractStartDateExtractor.call(text)
-    return ai_result if ai_result&.dig(:contract_start_date).present?
+    if ai_result&.dig(:contract_start_date).present?
+      return ai_result.merge(document_preview: document_preview)
+    end
 
     date_value, evidence = find_start_date(text)
 
     if date_value
-      { contract_start_date: date_value, evidence: evidence }
+      { contract_start_date: date_value, evidence: evidence, document_preview: document_preview }
     else
-      { contract_start_date: nil, error: "Could not find a contract start date in that file." }
+      { contract_start_date: nil, error: "Could not find a contract start date in that file.", document_preview: document_preview }
     end
   rescue StandardError
     { contract_start_date: nil, error: "Could not scan that file. Please try another file." }
@@ -53,6 +57,10 @@ class ContractStartDateExtractor
     reader.pages.map(&:text).join("\n")
   rescue PDF::Reader::MalformedPDFError, Errno::ENOENT, ArgumentError
     nil
+  end
+
+  def first_non_empty_line(text)
+    text.each_line.map(&:strip).find(&:present?) || text.lines.first.to_s.strip
   end
 
   def find_start_date(text)

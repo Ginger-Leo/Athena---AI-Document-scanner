@@ -26,5 +26,12 @@
     <% elsif flash[:alert].present? %>
       <p class="home-lede"><strong>Scan result:</strong> <%= flash[:alert] %></p>
     <% end %>
+
+    <% if flash[:scan_preview].present? %>
+      <div class="home-step" style="margin-top: 1rem;">
+        <p class="home-label">Proof of scan</p>
+        <p class="home-card-text"><strong>First line:</strong> <%= flash[:scan_preview] %></p>
+      </div>
+    <% end %>
   </section>
 </main>
