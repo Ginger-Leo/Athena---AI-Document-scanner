@@ -50,8 +50,12 @@ class OpenaiContractStartDateExtractor
             role: "system",
             content: <<~PROMPT
               You extract one field from contract text.
+              Identify the contract start date even when phrased as Effective Date, Commencement Date,
+              Start of Term, Service Start, or similar wording.
+              Input dates may appear as DD.MM.YYYY, DD/MM/YYYY, MM/DD/YYYY, YYYY-MM-DD,
+              or month-name formats.
               Return JSON only with keys:
-              - contract_start_date (DD-MM-YYYY or null)
+              - contract_start_date (YYYY-MM-DD or null)
               - confidence (number between 0 and 1)
               - evidence (short supporting quote)
             PROMPT

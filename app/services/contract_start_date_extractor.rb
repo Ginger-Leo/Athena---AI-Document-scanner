@@ -3,7 +3,8 @@
 require "pdf-reader"
 
 class ContractStartDateExtractor
-  SUPPORTED_EXTENSIONS = %w[.txt .md .csv].freeze
+  SUPPORTED_EXTENSIONS = %w[.txt .md .pdf .csv].freeze
+  START_DATE_HINTS = /start\s*date|effective\s*date|commencement\s*date|commencement|term\s+begins|begins\s+on|starts\s+on|service\s+start/i
 
   def self.call(uploaded_file)
     new(uploaded_file).call
@@ -64,11 +65,25 @@ class ContractStartDateExtractor
   end
 
   def find_start_date(text)
-    text.each_line do |line|
-      next unless line.match?(/start\s*date|effective\s*date/i)
+    lines = text.each_line.map(&:strip)
 
+    lines.each_with_index do |line, index|
+      next unless line.match?(START_DATE_HINTS)
+
+      # Include adjacent lines because PDFs often split labels and values.
+      context = [lines[index - 1], line, lines[index + 1]].compact.join(" ")
+      date = parse_first_date(context)
+      return [ date, line ] if date
+    end
+
+    lines.each do |line|
       date = parse_first_date(line)
-      return [ date, line.strip ] if date
+      next unless date
+
+      # Prefer likely contractual timeline lines over random dates.
+      if line.match?(/agreement|contract|term|commence|start|effective|execution|service/i)
+        return [date, line]
+      end
     end
 
     fallback_date = parse_first_date(text)
@@ -80,6 +95,7 @@ class ContractStartDateExtractor
     patterns = [
       /\b\d{4}-\d{2}-\d{2}\b/,
       /\b\d{1,2}\/\d{1,2}\/\d{4}\b/,
+      /\b\d{1,2}\.\d{1,2}\.\d{4}\b/,
       /\b\d{1,2}-\d{1,2}-\d{4}\b/,
       /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},\s+\d{4}\b/i
     ]
@@ -88,8 +104,31 @@ class ContractStartDateExtractor
       match = value.match(pattern)
       next unless match
 
-      parsed = safely_parse_date(match[0])
+      parsed = parse_date_string(match[0])
       return parsed if parsed
+    end
+
+    safely_parse_date(value)
+  end
+
+  def parse_date_string(value)
+    formats = [
+      "%Y-%m-%d",
+      "%m/%d/%Y",
+      "%d/%m/%Y",
+      "%d.%m.%Y",
+      "%m-%d-%Y",
+      "%d-%m-%Y",
+      "%B %d, %Y",
+      "%b %d, %Y"
+    ]
+
+    formats.each do |format|
+      begin
+        return Date.strptime(value, format).iso8601
+      rescue ArgumentError
+        next
+      end
     end
 
     safely_parse_date(value)

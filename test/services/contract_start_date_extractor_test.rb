@@ -44,6 +44,28 @@ class ContractStartDateExtractorTest < ActiveSupport::TestCase
     uploaded_file&.tempfile&.close!
   end
 
+  test "extracts start date from commencement wording" do
+    uploaded_file = text_upload("Commencement Date: 03/15/2026")
+
+    result = ContractStartDateExtractor.call(uploaded_file)
+
+    assert_equal "2026-03-15", result[:contract_start_date]
+    assert_match "Commencement Date", result[:evidence]
+  ensure
+    uploaded_file&.tempfile&.close!
+  end
+
+  test "extracts start date from european dot format" do
+    uploaded_file = text_upload("Commencement Date: 15.03.2026")
+
+    result = ContractStartDateExtractor.call(uploaded_file)
+
+    assert_equal "2026-03-15", result[:contract_start_date]
+    assert_match "Commencement Date", result[:evidence]
+  ensure
+    uploaded_file&.tempfile&.close!
+  end
+
   private
 
   def text_upload(text)
