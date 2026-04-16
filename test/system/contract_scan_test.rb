@@ -42,7 +42,7 @@ class ContractScanTest < ApplicationSystemTestCase
 
     visit root_path
     attach_file "file", uploaded_file.path
-    click_button "scan file"
+    click_button "scan"
 
     if expected_date.present?
       formatted_date = Date.parse(expected_date).strftime("%d.%m.%Y")

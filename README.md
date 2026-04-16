@@ -13,3 +13,8 @@ v.4 - single file being searched for customised information
 
 Things - 
 American vs british date format
+multiple of the same information (e.g. start dates)
+Languages?
+
+Selling points -
+how many hours a month do you use on looking through contracts?

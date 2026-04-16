@@ -89,7 +89,7 @@
 	}
 
 	.home-sub-title {
-		@apply m-0 font-serif text-[clamp(2.1rem,6.3vw,3.5rem)] leading-[1.01] tracking-[-0.035em] text-slate-800;
+		@apply m-0 font-serif text-[clamp(1.9rem,5.8vw,3.1rem)] leading-[1.01] tracking-[-0.035em] text-slate-800;
 	}
 
 	.home-lede {
@@ -98,6 +98,33 @@
 
 	.home-actions {
 		@apply flex flex-wrap gap-3.5;
+	}
+
+	.home-actions--stack {
+		@apply grid gap-2.5;
+	}
+
+	.home-mode-tabs {
+		@apply border-b border-amber-900/15 pb-1;
+	}
+
+	.home-mode-tab {
+		@apply relative;
+	}
+
+	.home-mode-tab--active {
+		@apply text-amber-900;
+	}
+
+	.home-mode-tab--active::after {
+		content: "";
+		position: absolute;
+		left: 10px;
+		right: 10px;
+		bottom: -8px;
+		height: 3px;
+		border-radius: 999px;
+		background: #92400e;
 	}
 
 	.home-stats {
