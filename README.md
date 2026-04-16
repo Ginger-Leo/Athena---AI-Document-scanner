@@ -1,4 +1,4 @@
-D&L Solutions - Athena
+DL Solutions - Athena
 
 This is a proof of concept and under no circumstances be taken seriously.
 
