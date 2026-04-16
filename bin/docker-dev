@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${1:-up}" in
+  up)
+    docker-compose up --build
+    ;;
+  down)
+    docker-compose down
+    ;;
+  reset)
+    docker-compose down -v --remove-orphans
+    ;;
+  logs)
+    docker-compose logs -f web
+    ;;
+  *)
+    echo "Usage: bin/docker-dev [up|down|reset|logs]"
+    exit 1
+    ;;
+esac
