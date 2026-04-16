@@ -45,7 +45,8 @@ class ContractScanTest < ApplicationSystemTestCase
     click_button "scan file"
 
     if expected_date.present?
-      assert page.has_text?("Contract start date: #{expected_date}")
+      formatted_date = Date.parse(expected_date).strftime("%d.%m.%Y")
+      assert page.has_text?("Contract start date: #{formatted_date}")
       assert page.has_text?("Proof of scan")
       assert page.has_text?("First line: #{preview_line}")
       true
