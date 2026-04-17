@@ -12,7 +12,7 @@
     <p class="home-lede">We'll start by adding one file and searching for a set choice (start date, company name, etc), then iterating up from there (mulitiple files, databases & more complex queries "contracts containing multi-country vendors?")</p>
   </section>
 
-  <section class="home-panel" data-controller="tabs">
+  <section class="home-panel" data-controller="tabs" data-default-tab="<%= flash[:active_tab].presence || 'single' %>">
     <div class="join home-mode-tabs" role="tablist" aria-label="Scan mode">
       <button
         type="button"
@@ -61,23 +61,45 @@
 
     <div data-tabs-target="panel" data-panel="multiple" hidden>
       <h2 class="home-sub-title">add files here.</h2>
-      <div class="home-actions home-actions--stack">
-        <input type="file" class="auth-input" accept=".pdf,.txt,.md,.csv,application/pdf,text/plain">
-      </div>
-      <div class="home-actions home-actions--stack">
-        <input type="file" class="auth-input" accept=".pdf,.txt,.md,.csv,application/pdf,text/plain">
-      </div>
-      <div class="home-actions home-actions--stack">
-        <input type="file" class="auth-input" accept=".pdf,.txt,.md,.csv,application/pdf,text/plain">
-        <button type="button" class="btn-primary">scan</button>
-      </div>
-      <div class="home-actions home-actions--stack">
-        <input type="file" class="auth-input" accept=".pdf,.txt,.md,.csv,application/pdf,text/plain">
-      </div>
-      <div class="home-actions home-actions--stack">
-        <input type="file" class="auth-input" accept=".pdf,.txt,.md,.csv,application/pdf,text/plain">
-      </div>
-      <p class="home-lede">Multiple-file scanning will be wired next.</p>
+      <%= form_with url: upload_file_path, method: :post, local: true, html: { multipart: true, class: "home-actions home-actions--stack" } do %>
+        <% 6.times do |index| %>
+          <div class="home-actions home-actions--stack">
+            <label class="home-label" for="files_<%= index + 1 %>">File <%= index + 1 %></label>
+            <%= file_field_tag "files[#{index}]", id: "files_#{index + 1}", class: "auth-input", accept: ".pdf,.txt,.md,.csv,application/pdf,text/plain" %>
+          </div>
+        <% end %>
+
+        <%= submit_tag "scan", class: "btn-primary" %>
+      <% end %>
+
+      <% if flash[:notice].present? %>
+        <p class="home-lede"><strong>Scan result:</strong> <%= flash[:notice] %></p>
+      <% elsif flash[:alert].present? %>
+        <p class="home-lede"><strong>Scan result:</strong> <%= flash[:alert] %></p>
+      <% end %>
+
+      <% if flash[:scan_results].present? %>
+        <div class="home-actions home-actions--stack">
+          <% flash[:scan_results].each do |result| %>
+            <div class="home-step home-proof" style="margin-top: 1rem;">
+              <p class="home-label"><%= result[:file_name] %></p>
+
+              <% if result[:contract_start_date].present? %>
+                <p class="home-card-text"><strong>Contract start date:</strong> <%= result[:display_contract_start_date] || result[:contract_start_date] %></p>
+                <% if result[:evidence].present? %>
+                  <p class="home-card-text"><strong>Evidence:</strong> <%= result[:evidence] %></p>
+                <% end %>
+              <% else %>
+                <p class="home-card-text"><strong>Scan result:</strong> <%= result[:error] %></p>
+              <% end %>
+
+              <% if result[:document_preview].present? %>
+                <p class="home-card-text"><strong>First line:</strong> <%= result[:document_preview] %></p>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
     </div>
   </section>
 </main>

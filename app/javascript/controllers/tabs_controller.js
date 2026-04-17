@@ -4,7 +4,7 @@ export default class extends Controller {
   static targets = ["tab", "panel"]
 
   connect() {
-    this.showPanel("single")
+    this.showPanel(this.element.dataset.defaultTab || "single")
   }
 
   switch(event) {
