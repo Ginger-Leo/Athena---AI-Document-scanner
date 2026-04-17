@@ -15,7 +15,7 @@ class OpenaiContractStartDateExtractorLiveTest < ActiveSupport::TestCase
 
     assert_not_nil result, "Expected a response hash from OpenAI"
     assert result[:contract_start_date].present?, "Expected OpenAI to return a contract_start_date"
-    assert_includes ["2026-02-01", "2026-03-15"], result[:contract_start_date]
+    assert_includes [ "2026-02-01", "2026-03-15" ], result[:contract_start_date]
 
     # This output helps you see which date the model selected in the two-date scenario.
     puts "OpenAI selected contract_start_date=#{result[:contract_start_date]}, evidence=#{result[:evidence]}"
